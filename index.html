@@ -1,0 +1,91 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8" />
+<title>Combined MCQs Test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  body { font-family: Arial, sans-serif; background:#f4f6f8; padding:20px; }
+  .container { max-width:900px; margin:auto; background:#fff; padding:20px; border-radius:10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  h1 { text-align:center; margin-top:0; }
+  .meta { text-align:center; margin-bottom:20px; color:#333; }
+  .controls { text-align:center; margin-bottom:20px; }
+  .start-link { display:inline-block; padding:8px 14px; background:#0366d6; color:#fff; border-radius:6px; text-decoration:none; }
+  .question { margin-bottom:18px; padding:12px; border-radius:6px; background:#fafbfd; border:1px solid #eef1f5; }
+  .question h3 { margin:0 0 8px 0; font-size:16px; }
+  .options label { display:block; margin-left:10px; cursor:pointer; padding:4px 0; }
+  button { padding:10px 18px; font-size:15px; margin-top:10px; border-radius:6px; border:0; cursor:pointer; }
+  #submitBtn { background:#28a745; color:#fff; }
+  #shareBtn { background:#6f42c1; color:#fff; margin-left:8px; }
+  #result { font-size:18px; margin-top:20px; font-weight:600; text-align:center; }
+  #details { margin-top:10px; }
+  .hidden { display:none; }
+  textarea { width:100%; height:80px; margin-top:8px; font-family:monospace; }
+  footer { text-align:center; color:#666; margin-top:20px; font-size:13px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Combined MCQs Test</h1>
+  <p class="meta"><b>Total Questions:</b> <span id="totalCount">45</span> | <b>Time:</b> No Limit</p>
+
+  <div class="controls">
+    <a href="#quiz" class="start-link" id="startLink">Start Test</a>
+    <button id="shareBtn" title="Generate a shareable data URL for this test">Get shareable link (generated page)</button>
+  </div>
+
+  <!-- Place where the quiz will be rendered -->
+  <form id="quizForm" class="" action="javascript:void(0);">
+    <div id="questionsContainer"><div class="question"><h3>1. Communication is defined as:</h3><div class="options"><label for="q0_o0"><input type="radio" name="q0" id="q0_o0" value="0" style="margin-right: 8px;" />One-way process</label><label for="q0_o1"><input type="radio" name="q0" id="q0_o1" value="1" style="margin-right: 8px;" />Two-way exchange of ideas</label><label for="q0_o2"><input type="radio" name="q0" id="q0_o2" value="2" style="margin-right: 8px;" />Only written</label><label for="q0_o3"><input type="radio" name="q0" id="q0_o3" value="3" style="margin-right: 8px;" />Only verbal</label></div></div><div class="question"><h3>2. Sender in communication is:</h3><div class="options"><label for="q1_o0"><input type="radio" name="q1" id="q1_o0" value="0" style="margin-right: 8px;" />Receiver</label><label for="q1_o1"><input type="radio" name="q1" id="q1_o1" value="1" style="margin-right: 8px;" />Channel</label><label for="q1_o2"><input type="radio" name="q1" id="q1_o2" value="2" style="margin-right: 8px;" />Message encode</label>
+</div></div></div>
+
+    <button id="submitBtn">Submit</button>
+  </form>
+
+  <div id="result" class="hidden">Your score: <span id="score">0</span></div>
+  <div id="details"></div>
+
+  <footer>Made with ❤ — preview in any modern browser</footer>
+</div>
+
+<script>
+  // Minimal demo behavior so page is usable when served
+  document.getElementById('startLink').addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({ top: document.getElementById('quizForm').offsetTop, behavior: 'smooth' });
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    var total = 2; // demo total (update if full quiz added)
+    var correct = 0;
+    // sample correct answers (for demo) q0 -> 1, q1 -> 2
+    var a0 = document.querySelector('input[name="q0"]:checked');
+    var a1 = document.querySelector('input[name="q1"]:checked');
+    if(a0 && a0.value === '1') correct++;
+    if(a1 && a1.value === '2') correct++;
+    document.getElementById('score').textContent = correct + ' / ' + total;
+    document.getElementById('result').classList.remove('hidden');
+  });
+
+  // Shareable link generator: creates a data: URL encoding the current HTML so you can copy it
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var html = '<!doctype html>' + document.documentElement.outerHTML;
+    try {
+      var blob = new Blob([html], {type: 'text/html'});
+      var url = URL.createObjectURL(blob);
+      // Offer the blob URL and a fallback data: URL (may be long)
+      var fallback = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+      var out = 'Blob URL (temporary, works locally in this browser session):\\n' + url + '\\n\\n' +
+                'Data URL (can be very long; paste into address bar to open):\\n' + fallback;
+      prompt('Copy one of these links (blob is temporary):', out);
+    } catch (e){
+      var fallback = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+      prompt('Copy this data URL and share it (may be very long):', fallback);
+    }
+  });
+</script>
+
+</body>
+</html>
